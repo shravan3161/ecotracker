@@ -10,7 +10,7 @@
 [![Tests Passing](https://img.shields.io/badge/pytest-29%2F29%20passed-brightgreen?style=flat-square&logo=pytest)](tests/)
 [![Docker Ready](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker)](Dockerfile)
 
-> 🚀 **Live Production Deployment:** **[https://ecotracker-hjj5.onrender.com](https://ecotracker-hjj5.onrender.com)**  
+> 🚀 **Live Production Deployment:** **[https://ecotracker-hjj5.onrender.com](https://ecotracker-hjj5.onrender.com)** *(Render free tier — allow ~50s for cold-start wake-up on first visit)*  
 > An autonomous, enterprise-grade AI carbon intelligence platform that calculates lifestyle carbon footprints with scientific rigor, recommends high-impact eco-swaps, manages multi-tenant sustainability budgets, and enforces zero-trust security guardrails.
 
 ---
@@ -101,7 +101,7 @@ ecotracker/
 │   ├── config.py         # Environment configuration
 │   └── __init__.py
 ├── assets/               # Architecture diagrams and cover graphics
-├── tests/                # Automated pytest suite (26 tests, 100% pass)
+├── tests/                # Automated pytest suite (29 tests, 100% pass)
 │   ├── test_advanced_features.py # Vision OCR, live grid, flights, what-if simulator, Scope 1-2-3 ESG
 │   ├── test_dashboard_api.py   # REST API lifecycle, CSV export, random input handling
 │   ├── test_security.py        # Prompt injection, credential leaks, PII scrubbing
@@ -140,41 +140,44 @@ Open **[http://localhost:8085](http://localhost:8085)** in your browser to exper
 
 ## 🧪 Automated Test Suite
 
-Run all 20 automated unit and integration tests:
+Run all 29 automated unit and integration tests:
 
 ```bash
 uv run pytest tests -v
 ```
 
 ```text
-tests/test_advanced_features.py::test_multimodal_vision_scanner PASSED   [  3%]
-tests/test_advanced_features.py::test_grid_carbon_intensity_service PASSED [  7%]
-tests/test_advanced_features.py::test_flight_emissions_and_rail_benchmark PASSED [ 11%]
-tests/test_advanced_features.py::test_what_if_scenario_simulator PASSED  [ 15%]
-tests/test_advanced_features.py::test_enterprise_esg_disclosure_and_html_generation PASSED [ 19%]
-tests/test_advanced_features.py::test_mcp_advanced_tools PASSED          [ 23%]
-tests/test_dashboard_api.py::test_dashboard_full_lifecycle PASSED        [ 26%]
-tests/test_dashboard_api.py::test_chat_dismissive_and_random_inputs PASSED [ 30%]
-tests/test_db.py::test_log_calculation_and_summary PASSED                [ 34%]
-tests/test_db.py::test_milestone_badges PASSED                           [ 38%]
-tests/test_db.py::test_delete_log_and_clear_user_data PASSED             [ 42%]
-tests/test_mcp_server.py::test_transit_emissions_gasoline_car PASSED     [ 46%]
-tests/test_mcp_server.py::test_transit_emissions_train_and_walking PASSED [ 50%]
-tests/test_mcp_server.py::test_appliance_efficiency PASSED               [ 53%]
-tests/test_mcp_server.py::test_waste_offset PASSED                       [ 57%]
-tests/test_mcp_server.py::test_dietary_emissions PASSED                  [ 61%]
-tests/test_mcp_server.py::test_user_profile_summary PASSED               [ 65%]
-tests/test_security.py::test_prompt_injection_blocked PASSED             [ 69%]
-tests/test_security.py::test_credential_leak_blocked PASSED              [ 73%]
-tests/test_security.py::test_pii_scrubbing_emails_and_phones PASSED      [ 76%]
-tests/test_security.py::test_address_scrubbing_and_distance_preservation PASSED [ 80%]
-tests/test_security.py::test_context_aware_credentials PASSED            [ 84%]
-tests/test_workflow.py::test_security_checkpoint_node_pass PASSED        [ 88%]
-tests/test_workflow.py::test_security_checkpoint_node_block PASSED       [ 92%]
-tests/test_workflow.py::test_post_process_node_hitl_routing PASSED       [ 96%]
-tests/test_workflow.py::test_post_process_node_auto_approved PASSED      [100%]
+tests/test_advanced_features.py::test_multimodal_vision_scanner PASSED
+tests/test_advanced_features.py::test_grid_carbon_intensity_service PASSED
+tests/test_advanced_features.py::test_flight_emissions_and_rail_benchmark PASSED
+tests/test_advanced_features.py::test_what_if_scenario_simulator PASSED
+tests/test_advanced_features.py::test_enterprise_esg_disclosure_and_html_generation PASSED
+tests/test_advanced_features.py::test_mcp_advanced_tools PASSED
+tests/test_advanced_features.py::test_leaderboard_and_daily_trends PASSED
+tests/test_advanced_features.py::test_pwa_manifest_and_sw PASSED
+tests/test_dashboard_api.py::test_dashboard_full_lifecycle PASSED
+tests/test_dashboard_api.py::test_chat_dismissive_and_random_inputs PASSED
+tests/test_dashboard_api.py::test_react_and_classic_routes PASSED
+tests/test_db.py::test_log_calculation_and_summary PASSED
+tests/test_db.py::test_milestone_badges PASSED
+tests/test_db.py::test_delete_log_and_clear_user_data PASSED
+tests/test_mcp_server.py::test_transit_emissions_gasoline_car PASSED
+tests/test_mcp_server.py::test_transit_emissions_train_and_walking PASSED
+tests/test_mcp_server.py::test_appliance_efficiency PASSED
+tests/test_mcp_server.py::test_waste_offset PASSED
+tests/test_mcp_server.py::test_dietary_emissions PASSED
+tests/test_mcp_server.py::test_user_profile_summary PASSED
+tests/test_security.py::test_prompt_injection_blocked PASSED
+tests/test_security.py::test_credential_leak_blocked PASSED
+tests/test_security.py::test_pii_scrubbing_emails_and_phones PASSED
+tests/test_security.py::test_address_scrubbing_and_distance_preservation PASSED
+tests/test_security.py::test_context_aware_credentials PASSED
+tests/test_workflow.py::test_security_checkpoint_node_pass PASSED
+tests/test_workflow.py::test_security_checkpoint_node_block PASSED
+tests/test_workflow.py::test_post_process_node_hitl_routing PASSED
+tests/test_workflow.py::test_post_process_node_auto_approved PASSED
 
-============================== 26 passed in 5.12s ==============================
+============================== 29 passed in 60.72s ==============================
 ```
 
 ---
@@ -183,7 +186,7 @@ tests/test_workflow.py::test_post_process_node_auto_approved PASSED      [100%]
 
 EcoTracker is deployed live in production on Render:
 
-👉 **[https://ecotracker-hjj5.onrender.com](https://ecotracker-hjj5.onrender.com)**
+👉 **[https://ecotracker-hjj5.onrender.com](https://ecotracker-hjj5.onrender.com)** *(free tier — may take ~50s to wake from sleep on first visit)*
 
 Continuous deployment is active via [render.yaml](render.yaml) and [Dockerfile](Dockerfile). Any future updates pushed to `origin/master` automatically rebuild and redeploy within 60 seconds.
 
@@ -248,4 +251,4 @@ EcoTracker is architected as an extensible, enterprise-grade sustainability inte
 
 ## 📄 License
 
-Licensed under the Apache License, Version 2.0.
+Licensed under the [Apache License, Version 2.0](LICENSE).

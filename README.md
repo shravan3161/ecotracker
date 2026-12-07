@@ -125,8 +125,8 @@ ecotracker/
 
 ### 2. Installation
 ```bash
-git clone https://github.com/shravan3161/ecotracker-.git
-cd ecotracker-
+git clone https://github.com/shravan3161/ecotracker.git
+cd ecotracker
 uv sync
 ```
 
